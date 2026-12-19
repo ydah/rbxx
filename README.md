@@ -1,6 +1,25 @@
+<div align="center">
+
 # rbxx
 
-[![Gem Version](https://badge.fury.io/rb/rbxx.svg)](https://badge.fury.io/rb/rbxx) [![CI](https://github.com/ydah/rbxx/actions/workflows/ci.yml/badge.svg)](https://github.com/ydah/rbxx/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://rubygems.org/gems/rbxx"><img src="https://img.shields.io/gem/v/rbxx?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
+  <a href="https://rubygems.org/gems/rbxx"><img src="https://img.shields.io/gem/dt/rbxx?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
+  <a href="rbxx.gemspec"><img src="https://img.shields.io/badge/Ruby-3.1%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.1.0"></a>
+  <a href="https://github.com/ydah/rbxx/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/rbxx/ci.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ydah/rbxx/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/rbxx/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
+  <a href="https://github.com/ydah/rbxx/issues"><img src="https://img.shields.io/github/issues/ydah/rbxx?style=flat-square&amp;label=issues" alt="Open issues"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> · <a href="#development">Development</a> · <a href="#license">License</a>
+</p>
+
+</div>
 
 rbxx is a header-only C++20 binding library for CRuby native extensions. It combines explicit
 Ruby/C++ exception boundaries, TypedData ownership, STL conversion, keyword arguments, callbacks,
