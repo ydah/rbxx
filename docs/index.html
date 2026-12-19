@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write Ruby extensions in C++20 | rbxx</title>
+  <meta name="description" content="Use header-only bindings with explicit object ownership and support for Ruby&#x27;s garbage collector.">
+  <link rel="icon" href="./gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="./"><img src="./gem.svg" width="36" height="36" alt="">rbxx</a>
+    <a href="./reference/">Reference Guide</a><a href="https://github.com/ydah/rbxx">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Write Ruby extensions in C++20</h1>
+    <p>Use header-only bindings with explicit object ownership and support for Ruby&#x27;s garbage collector.</p>
+    <div class="actions">
+      <a class="primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+      <a href="./reference/">Reference Guide</a>
+    </div>
+  </div>
+  <div class="start" id="start">
+    <section>
+      <h2>Quick start</h2>
+      <p>Install from RubyGems with Ruby ≥ 3.1.0.</p>
+      <pre><code>gem install rbxx</code></pre>
+      <a href="https://github.com/ydah/rbxx#readme">README on GitHub</a>
+      <a href="https://rubygems.org/gems/rbxx">Releases on RubyGems</a>
+    </section>
+    <section class="example">
+      <h2>Example <small>C++</small></h2>
+      <pre tabindex="0"><code>#include &lt;rbxx/rbxx.hpp&gt;
+class Counter {
+public:
+  explicit Counter(int n) : n_(n) {}
+  void add(int d) { n_ += d; }
+  int value() const { return n_; }
+private:
+  int n_;
+};
+RBXX_EXTENSION(counter_ext) {
+  rbxx::define_module("Demo").def_class&lt;Counter&gt;("Counter")
+    .def(rbxx::init&lt;int&gt;(), rbxx::kwarg("start") = 0)
+    .def("add", &amp;Counter::add, rbxx::arg("delta"))
+    .def&lt;&amp;Counter::value&gt;("value");
+}</code></pre>
+      <a href="https://github.com/ydah/rbxx#quick-start">View example on main <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rbxx">RubyGems</a>
+  <a href="https://github.com/ydah/rbxx#readme">README</a>
+  <a href="https://github.com/ydah/rbxx/issues">Issues</a>
+</footer>
+</body>
+</html>

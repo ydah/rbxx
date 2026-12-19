@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | rbxx</title>
+  <meta name="description" content="Use header-only bindings with explicit object ownership and support for Ruby&#x27;s garbage collector.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">rbxx</a>
+    <a href="https://github.com/ydah/rbxx">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#quick-start">Quick start</a>
+<a href="#build-integrations">Build integrations</a>
+<a href="#supported-scope-and-limitations">Supported scope and limitations</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/rbxx#readme">rbxx README on main</a>. Check the <a href="https://rubygems.org/gems/rbxx">published version</a> for release availability.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>Install rbxx, then generate a native gem:</p>
+<pre><code class="language-sh">gem install rbxx
+rbxx new counter_ext
+cd counter_ext
+bundle exec rake test
+</code></pre>
+<p>A complete class binding stays small:</p>
+<pre><code class="language-cpp">#include &lt;rbxx/rbxx.hpp&gt;
+class Counter {
+public:
+  explicit Counter(int n) : n_(n) {}
+  void add(int d) { n_ += d; }
+  int value() const { return n_; }
+private:
+  int n_;
+};
+RBXX_EXTENSION(counter_ext) {
+  rbxx::define_module(&quot;Demo&quot;).def_class&lt;Counter&gt;(&quot;Counter&quot;)
+    .def(rbxx::init&lt;int&gt;(), rbxx::kwarg(&quot;start&quot;) = 0)
+    .def(&quot;add&quot;, &amp;Counter::add, rbxx::arg(&quot;delta&quot;))
+    .def&lt;&amp;Counter::value&gt;(&quot;value&quot;);
+}
+</code></pre>
+<p>Use <code>def&lt;&amp;T::method&gt;</code> for the fixed-arity zero-argument fast path. Ordinary <code>.def(...)</code> supports
+arguments, defaults, keywords, blocks, overloads, policies, and lifetime rules.</p>
+<h2 id="build-integrations">Build integrations</h2>
+<ul>
+<li><code>require &quot;rbxx/mkmf&quot;</code> and <code>create_rbxx_makefile(&quot;gem/extension&quot;)</code></li>
+<li><code>find_package(rbxx CONFIG REQUIRED)</code> and the <code>rbxx::rbxx</code> CMake target</li>
+<li><code>rbxx new NAME [--cmake]</code> for tested gem scaffolding</li>
+<li><code>Rbxx::RakeTasks</code> for five rake-compiler-dock targets</li>
+<li><code>single_include/rbxx/rbxx.hpp</code> when a generated single header is preferable</li>
+</ul>
+<p>See <a href="https://github.com/ydah/rbxx/blob/main/docs/tutorial.md">the tutorial</a>, <a href="https://github.com/ydah/rbxx/blob/main/docs/api.md">API overview</a>, <a href="https://github.com/ydah/rbxx/blob/main/examples">examples</a>, and
+<a href="https://github.com/ydah/rbxx/blob/main/docs/benchmarks.md">benchmark results</a>.</p>
+<h2 id="supported-scope-and-limitations">Supported scope and limitations</h2>
+<ul>
+<li>CRuby 3.1 and newer; C++20; GCC 12+, Clang 15+, AppleClang 15+, and MSVC 2022.</li>
+<li>Version 0.1 is main-Ractor only and does not call <code>rb_ext_ractor_safe</code>.</li>
+<li>Embedding Ruby in a C++ executable is not a supported v0.1 workflow.</li>
+<li>mruby, TruffleRuby, JRuby, C++ modules, and binding auto-generation are out of scope.</li>
+<li>Iterating a container while mutating it from Ruby has undefined behavior.</li>
+<li>A Ruby callback may only run on a Ruby thread holding the GVL.</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rbxx">RubyGems</a>
+  <a href="https://github.com/ydah/rbxx#readme">README</a>
+  <a href="https://github.com/ydah/rbxx/issues">Issues</a>
+</footer>
+</body>
+</html>
