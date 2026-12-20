@@ -116,13 +116,12 @@ module Rbxx
     end
 
     # mkmf exposes compiler configuration exclusively through these globals.
-    # rubocop:disable Style/GlobalVars
+    # rubocop:disable-next Style/GlobalVars
     def append_global(name, suffix)
       $CPPFLAGS = $CPPFLAGS.to_s + suffix if name == :cppflags
       $CXXFLAGS = $CXXFLAGS.to_s + suffix if name == :cxxflags
       $LDFLAGS = $LDFLAGS.to_s + suffix if name == :ldflags
     end
-    # rubocop:enable Style/GlobalVars
 
     def msvc?
       compiler = File.basename(RbConfig::CONFIG.fetch("CC", "").split.first.to_s)
